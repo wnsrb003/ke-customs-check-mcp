@@ -1,0 +1,48 @@
+# Smithery project config for the hosted (remote) server.
+# Only `name`, `target`, `runtime`/`remote` and `startCommand` are interpreted;
+# display name, icon and tags are edited in the Smithery web panel.
+version: 1
+
+name: kr-customs-check-mcp
+displayName: Korean Customs & Duty Checker
+description: >-
+  Korean overseas direct-purchase customs in one call: $150/$200 목록통관 de minimis, CIF duty/VAT/
+  liquor-tax estimate in KRW, list-clearance exclusions, KC (radio) certification limits and
+  합산과세 risk — using the customs weekly duty rate.
+homepage: https://github.com/wnsrb003/kr-customs-check-mcp
+icon: https://raw.githubusercontent.com/wnsrb003/kr-customs-check-mcp/main/assets/icon.png
+
+# Hosted remote MCP server (MCPize deployment) — nothing to install locally.
+runtime: remote
+
+remote:
+  transport: streamable-http
+  url: https://kr-customs-check-mcp.mcpize.run/mcp
+
+auth:
+  type: none
+
+categories:
+  - shopping
+  - data-analytics
+  - travel
+
+keywords:
+  - korea
+  - customs
+  - duty
+  - de-minimis
+  - import
+  - kc-certification
+  - exchange-rate
+  - combined-taxation
+  - commerce
+
+features:
+  tools: true
+  resources: false
+  prompts: false
+
+maintainer:
+  name: nunu
+  url: https://github.com/wnsrb003

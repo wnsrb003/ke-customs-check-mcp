@@ -1,0 +1,53 @@
+{
+  "$comment": "x402 Bazaar / 402-index style discovery metadata. Fill payTo with the Base wallet before publishing. USDC on Base: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (6 decimals).",
+  "x402Version": 1,
+  "resources": [
+    {
+      "resource": "https://kr-customs-check-mcp.mcpize.run/mcp",
+      "type": "mcp",
+      "name": "kr-customs-check-mcp",
+      "title": "Korean Customs & Duty Checker",
+      "description": "Korean overseas direct-purchase customs: $150/$200 목록통관, CIF duty/VAT/liquor-tax estimate in KRW, KC (Radio Waves Act) limits and 합산과세 risk, using the customs weekly duty rate.",
+      "tags": ["korea", "customs", "duty", "de-minimis", "import", "kc-certification", "shopping"],
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "base",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0x0000000000000000000000000000000000000000",
+          "maxAmountRequired": "10000",
+          "description": "check_de_minimis_and_duty / check_import_restrictions_and_kc / check_combined_taxation_risk / get_customs_exchange_rate — $0.01 per call"
+        }
+      ],
+      "tools": [
+        {
+          "name": "check_de_minimis_and_duty",
+          "price_usdc": "0.01",
+          "description": "관부가세·목록통관 계산 / de minimis and duty estimate"
+        },
+        {
+          "name": "check_import_restrictions_and_kc",
+          "price_usdc": "0.01",
+          "description": "통관 제한·전파인증 / import restrictions and KC certification"
+        },
+        {
+          "name": "check_combined_taxation_risk",
+          "price_usdc": "0.01",
+          "description": "합산과세 위험 / combined taxation risk"
+        },
+        {
+          "name": "get_customs_exchange_rate",
+          "price_usdc": "0.01",
+          "description": "관세청 고시환율 / customs weekly duty rate"
+        }
+      ],
+      "outputSchema": {
+        "verdict": "exempt | taxable | partial | unavailable / clear | caution | restricted / low | medium | high / ok",
+        "taxes": "duty, vat, liquor_tax, individual_consumption_tax, education_tax, rural_special_tax, total (KRW)",
+        "fx": "rate table with data_mode (live | snapshot) and 적용기간",
+        "warnings": "list-clearance exclusions and caveats in Korean and English"
+      },
+      "contact": "https://github.com/wnsrb003/kr-customs-check-mcp"
+    }
+  ]
+}

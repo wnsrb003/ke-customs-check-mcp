@@ -1,0 +1,48 @@
+[project]
+name = "kr-customs-check-mcp"
+version = "0.1.0"
+description = "MCP server that answers Korean overseas direct-purchase questions: de minimis ($150/$200), duty/VAT/liquor tax, list-clearance exclusions, KC radio certification and combined-taxation risk."
+# Inline readme keeps the wheel build independent of the working directory
+# (MCPize's Docker build failed on a `readme = "README.md"` file reference).
+readme = { text = "Korean customs & import checker (kr-customs-check-mcp): de minimis threshold, CIF duty/VAT/liquor-tax estimate, list-clearance exclusions, KC (radio) certification limits and combined-taxation risk for overseas direct purchases. Full documentation: https://github.com/wnsrb003/kr-customs-check-mcp", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "nunu" }]
+keywords = ["mcp", "korea", "customs", "duty", "de-minimis", "kc-certification", "x402"]
+dependencies = [
+    "fastmcp>=4.1,<5",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Repository = "https://github.com/wnsrb003/kr-customs-check-mcp"
+Documentation = "https://mcpize.com/developers/publish-mcp-server"
+
+[project.scripts]
+kr-customs-check-mcp = "kr_customs_check_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kr_customs_check_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "kr-customs": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/absolute/path/to/kr-customs-check-mcp",
+        "python",
+        "-m",
+        "kr_customs_check_mcp.server"
+      ],
+      "env": {
+        "KCCMCP_TRANSPORT": "stdio",
+        "KR_CUSTOMS_DATA_MODE": "auto",
+        "DATA_GO_KR_API_KEY": "your_data_go_kr_key_optional"
+      }
+    }
+  }
+}

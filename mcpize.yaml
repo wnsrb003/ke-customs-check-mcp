@@ -1,0 +1,48 @@
+# mcpize.yaml — MCPize deployment configuration
+# Docs: https://mcpize.com/developers/publish-mcp-server
+version: 1
+name: kr-customs-check-mcp
+description: |
+  Answer Korean overseas direct-purchase (직구) questions before an agent tells
+  someone to buy: 목록통관 $150/$200 de minimis, 과세가격(CIF), 관세·부가세·주세·
+  개별소비세 estimate in KRW, 목록통관 배제 품목, KC(전파법) 1대 면제, 건기식 6병,
+  합산과세 위험. Uses the weekly customs duty exchange rate (관세청 고시환율).
+
+runtime: python
+entry: src/kr_customs_check_mcp/server.py
+
+build:
+  install: uv sync --frozen --no-dev
+
+startCommand:
+  type: http
+  command: .venv/bin/python -m kr_customs_check_mcp.server
+
+# Publisher secrets. The only one needed for live data is optional: without it
+# the server answers from a bundled 관세청 weekly-rate snapshot and marks
+# data_mode="snapshot" in every response.
+secrets:
+  - name: DATA_GO_KR_API_KEY
+    required: false
+    description: >-
+      공공데이터포털 인증키 for 관세청_관세환율정보 (15101230, 자동승인·무료). Unlocks live
+      수입(과세)환율 조회. Without it the server falls back to the bundled
+      snapshot of the 관세청 weekly rate and says so (data_mode="snapshot").
+
+# x402 pay-per-call pricing is configured in the MCPize dashboard (Payments tab).
+# The dashboard is the source of truth; this block mirrors it once a wallet exists.
+#
+# pricing:
+#   protocol: x402
+#   network: base           # base-sepolia for a free testnet rehearsal
+#   recipient: "0x…"        # Base wallet you control (EIP-55 checksummed)
+#   asset: usdc
+#   tools:
+#     - name: check_de_minimis_and_duty
+#       price: "0.01"
+#     - name: check_import_restrictions_and_kc
+#       price: "0.01"
+#     - name: check_combined_taxation_risk
+#       price: "0.01"
+#     - name: get_customs_exchange_rate
+#       price: "0.01"
