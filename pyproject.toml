@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "MCP server that answers Korean overseas direct-purchase questions: de minimis ($150/$200), duty/VAT/liquor tax, list-clearance exclusions, KC radio certification and combined-taxation risk."
 # Inline readme keeps the wheel build independent of the working directory
 # (MCPize's Docker build failed on a `readme = "README.md"` file reference).
-readme = { text = "Korean customs & import checker (kr-customs-check-mcp): de minimis threshold, CIF duty/VAT/liquor-tax estimate, list-clearance exclusions, KC (radio) certification limits and combined-taxation risk for overseas direct purchases. Full documentation: https://github.com/wnsrb003/kr-customs-check-mcp", content-type = "text/markdown" }
+readme = { text = "Korean customs & import checker (kr-customs-check-mcp): de minimis threshold, CIF duty/VAT/liquor-tax estimate, list-clearance exclusions, KC (radio) certification limits and combined-taxation risk for overseas direct purchases. Full documentation: https://github.com/wnsrb003/ke-customs-check-mcp", content-type = "text/markdown" }
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "nunu" }]
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/wnsrb003/kr-customs-check-mcp"
+Repository = "https://github.com/wnsrb003/ke-customs-check-mcp"
 Documentation = "https://mcpize.com/developers/publish-mcp-server"
 
 [project.scripts]

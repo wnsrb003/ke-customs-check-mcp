@@ -47,7 +47,7 @@
         "fx": "rate table with data_mode (live | snapshot) and 적용기간",
         "warnings": "list-clearance exclusions and caveats in Korean and English"
       },
-      "contact": "https://github.com/wnsrb003/kr-customs-check-mcp"
+      "contact": "https://github.com/wnsrb003/ke-customs-check-mcp"
     }
   ]
 }

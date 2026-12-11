@@ -9,7 +9,7 @@ description: >-
   Korean overseas direct-purchase customs in one call: $150/$200 목록통관 de minimis, CIF duty/VAT/
   liquor-tax estimate in KRW, list-clearance exclusions, KC (radio) certification limits and
   합산과세 risk — using the customs weekly duty rate.
-homepage: https://github.com/wnsrb003/kr-customs-check-mcp
+homepage: https://github.com/wnsrb003/ke-customs-check-mcp
 icon: https://raw.githubusercontent.com/wnsrb003/kr-customs-check-mcp/main/assets/icon.png
 
 # Hosted remote MCP server (MCPize deployment) — nothing to install locally.

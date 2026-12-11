@@ -10,7 +10,7 @@ import httpx
 
 log = logging.getLogger(__name__)
 
-USER_AGENT = "kr-customs-check-mcp/0.1 (+https://github.com/wnsrb003/kr-customs-check-mcp)"
+USER_AGENT = "kr-customs-check-mcp/0.1 (+https://github.com/wnsrb003/ke-customs-check-mcp)"
 
 
 class UpstreamError(RuntimeError):

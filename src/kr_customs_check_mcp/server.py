@@ -126,7 +126,7 @@ async def root(request: Request) -> JSONResponse:
             "service": "kr-customs-check-mcp",
             "mcp_endpoint": "/mcp",
             "tools": list(TOOL_METADATA),
-            "docs": "https://github.com/wnsrb003/kr-customs-check-mcp",
+            "docs": "https://github.com/wnsrb003/ke-customs-check-mcp",
         }
     )
 

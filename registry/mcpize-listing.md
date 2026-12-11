@@ -58,5 +58,5 @@ combined-taxation, commerce, travel, data-analytics
 rate table and labels the response `snapshot`.
 
 ## Links
-- Repository: https://github.com/wnsrb003/kr-customs-check-mcp
+- Repository: https://github.com/wnsrb003/ke-customs-check-mcp
 - Research notes: docs/API-RESEARCH.md
