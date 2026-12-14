@@ -1,5 +1,35 @@
 # 🛃 kr-customs-check-mcp — Korean customs answers for AI agents
 
+[![Glama score](https://glama.ai/mcp/servers/wnsrb003/ke-customs-check-mcp/badges/score.svg)](https://glama.ai/mcp/servers/wnsrb003/ke-customs-check-mcp)
+[![MCPize](https://img.shields.io/badge/MCPize-hosted%20%C2%B7%20free%20tier-6e56cf)](https://mcpize.com/mcp/kr-customs-check-mcp)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+**Run it in one click (no install):** <https://mcpize.com/mcp/kr-customs-check-mcp> — hosted on MCPize, free tier included.
+
+Public Streamable-HTTP endpoint (no key needed to try, free Render instance — first call after 15 min idle takes ~1 min to wake):
+
+```bash
+claude mcp add --transport http --scope user kr-customs-check https://kr-customs-check-mcp.onrender.com/mcp
+```
+
+Claude Desktop / Cursor (stdio, local):
+
+```json
+{
+  "mcpServers": {
+    "kr-customs-check": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/kr-customs-check-mcp", "python", "-m", "kr_customs_check_mcp.server"],
+      "env": {"KCCMCP_TRANSPORT": "stdio", "DATA_GO_KR_API_KEY": "…"}
+    }
+  }
+}
+```
+
+- Browse the tools and the quality score on [Glama](https://glama.ai/mcp/servers/wnsrb003/ke-customs-check-mcp), or test the tools online with [MCP Inspector](https://glama.ai/mcp/inspector).
+- Full local setup: [§3 Quickstart](#3-quickstart) · configuration: [§4 Environment](#4-environment).
+
 An MCP server that answers the question every shopping agent gets before an overseas purchase:
 
 > "이거 직구하면 관부가세 얼마 나와? 통관 돼?"
